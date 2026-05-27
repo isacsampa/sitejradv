@@ -1,0 +1,628 @@
+/* ==========================================================================
+   Design System variables & Global resets
+   ========================================================================== */
+:root {
+  /* Color Palette - Modern Legal Luxury */
+  --bg-primary: #09090b;       /* Rich Velvet Black */
+  --surface-charcoal: #141416; /* Card background */
+  --surface-hover: #1e1e21;    /* Accent highlight surface */
+  
+  /* Metallic Gold Palette */
+  --gold-primary: #D4AF37;     /* Prestige Gold Accent */
+  --gold-glowing: rgba(212, 175, 55, 0.4);
+  --gold-dimmed: #A37C1E;       /* Deep metallic shadows */
+  --gold-light: #FFE088;        /* Soft highlight gold */
+  
+  /* Text and Icon Elements */
+  --text-title: #ffffff;        /* High-contrast pure white */
+  --text-subtitle: #a1a1aa;     /* Velvet muted zinc-gray */
+  --text-dim: #71717a;          /* Supporting captions */
+  
+  /* Spacing system */
+  --gap-standard: 1rem;         /* Standard spacing (16px) */
+  --radius-pill: 9999px;        /* Round shape token */
+  
+  /* Fonts defaults if fallbacks occur */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Base Styles & Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-title);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated subtle background mesh to signify luxury depth */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Mobile-First Layout Shell
+   ========================================================================== */
+.bio-container {
+  width: 100%;
+  max-width: 480px;            /* Industry standard focused envelope size */
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Header Section (Cabeçalho)
+   ========================================================================== */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+.avatar-container {
+  position: relative;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Circular Profile Avatar configuration with delicate golden frame */
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold-primary);
+  background-color: var(--surface-charcoal);
+  padding: 4px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 
+              0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+.avatar-container:hover .profile-avatar {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 
+              0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+/* Serif elegant title for lawyers brand */
+.firm-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #ffffff 40%, #e2e2e8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sans-serif clean tagline */
+.firm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 400;
+  color: var(--text-subtitle);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  max-width: 320px;
+}
+
+.scale-emoji {
+  display: inline-block;
+  margin-left: 0.25rem;
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.3));
+}
+
+/* ==========================================================================
+   Action Buttons (Links)
+   ========================================================================== */
+.links-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-standard);     /* Generous 16px structural space */
+  flex: 1 0 auto;
+}
+
+/* Base button design "Pílula" shape */
+.action-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              background-color 0.3s ease, 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Column structure inside action clicker */
+.button-content {
+  flex: 1;
+  text-align: left;
+  padding-right: 0.75rem;
+}
+
+.button-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  line-height: 1.25;
+}
+
+.button-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.725rem;
+  font-weight: 400;
+}
+
+/* Icon holders styling */
+.icon-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 0.9rem;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.chevron-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* BUTTON 1 SPECIFIC: Highlight Focus Link
+   Dark inner space surrounded by distinct glowing gold border as explicitly requested */
+.highlight-button {
+  background-color: #0b0c10;
+  border: 1.5px solid var(--gold-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4),
+              0 0 8px rgba(212, 175, 55, 0.15);
+}
+
+.highlight-button .button-title {
+  color: #ffffff;
+}
+
+.highlight-button .button-subtitle {
+  color: var(--gold-light);
+}
+
+.highlight-button .icon-frame {
+  background-color: rgba(37, 211, 102, 0.15); /* Soft Whatsapp accent */
+  color: #25D366; /* Vibrant Whatsapp green */
+  border: 1px solid rgba(37, 211, 102, 0.3);
+}
+
+.highlight-button .chevron-frame {
+  color: var(--gold-primary);
+}
+
+/* BUTTON 2 & 3 SPECIFIC: Classic Slate Charcoal Buttons with gold touches */
+.secondary-button {
+  background-color: var(--surface-charcoal);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.secondary-button .button-title {
+  color: #ffffff;
+}
+
+.secondary-button .button-subtitle {
+  color: var(--text-subtitle);
+}
+
+.secondary-button .icon-frame {
+  background-color: rgba(212, 175, 55, 0.08);
+  color: var(--gold-primary);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.secondary-button .chevron-frame {
+  color: var(--text-subtitle);
+  opacity: 0.6;
+}
+
+/* HOVER INTERACTIONS
+   Elegância sutil, leve escala, glow real e brilho de ícone */
+.action-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.highlight-button:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5),
+              0 0 16px rgba(212, 175, 55, 0.3);
+  background-color: #101115;
+}
+
+.highlight-button:hover .chevron-frame {
+  transform: translateX(4px);
+  color: var(--gold-light);
+}
+
+.highlight-button:hover .icon-frame {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.secondary-button:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--gold-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45),
+              0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.secondary-button:hover .chevron-frame {
+  transform: translateX(4px);
+  color: var(--gold-primary);
+  opacity: 1;
+}
+
+.secondary-button:hover .icon-frame {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* ACTIVE PRESSED STATE (Mobile optimization / Touch target) */
+.action-pill:active {
+  transform: translateY(0) scale(0.99);
+  transition: transform 0.08s ease;
+}
+
+/* ==========================================================================
+   Real-Time "Plantão 24h" Status indicator
+   ========================================================================== */
+.status-chip-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  background-color: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gold-primary);
+  margin-right: 0.45rem;
+  box-shadow: 0 0 8px var(--gold-primary);
+  animation: pulse-gold 2s infinite ease-in-out;
+}
+
+.status-text {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+@keyframes pulse-gold {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    box-shadow: 0 0 8px 3px rgba(212, 175, 55, 0.35);
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+/* ==========================================================================
+   Footer Section (Rodapé)
+   ========================================================================== */
+.social-footer {
+  width: 100%;
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.social-links-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Circular elegant hoverable social anchors */
+.social-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.05rem;
+  color: var(--text-subtitle);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              color 0.3s ease, 
+              border-color 0.3s ease, 
+              background-color 0.3s ease;
+}
+
+.social-icon-btn:hover {
+  color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  background-color: rgba(212, 175, 55, 0.05);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4),
+              0 0 8px rgba(212, 175, 55, 0.1);
+}
+
+.social-icon-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.copyright-notice {
+  font-family: var(--font-sans);
+  font-size: 0.685rem;
+  font-weight: 400;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  max-width: 300px;
+}
+
+
+/* ==========================================================================
+   Map Card Content & Leaflet Customization
+   ========================================================================== */
+.map-card-wrapper {
+  width: 100%;
+  background-color: var(--surface-charcoal);
+  border: 1.5px solid rgba(212, 175, 55, 0.25);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card-wrapper:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 
+              0 0 12px rgba(212, 175, 55, 0.1);
+}
+
+.leaflet-map-box {
+  width: 100%;
+  height: 220px; /* Perfect height for links in bio layout */
+  background: #0d0d0e;
+  z-index: 10;
+}
+
+.map-metadata-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.15rem;
+  background-color: #0d0d0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  gap: 0.75rem;
+}
+
+.map-address-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--text-subtitle);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.map-address-info i {
+  color: var(--gold-primary);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.map-direction-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background-color: var(--gold-primary);
+  color: #000000;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+
+.map-direction-btn:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.map-direction-btn:active {
+  transform: translateY(0);
+}
+
+.animate-pulse-slight {
+  animation: pulse-slight 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse-slight {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* Customize Leaflet style flags to blend perfectly with Dark Mode UX */
+.leaflet-container {
+  background: #0d0d0e !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-bar a {
+  background-color: #141416 !important;
+  color: var(--text-title) !important;
+  border-bottom: 1px solid rgba(132, 122, 92, 0.15) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--surface-hover) !important;
+  color: var(--gold-primary) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(9, 9, 11, 0.8) !important;
+  color: var(--text-dim) !important;
+  font-size: 0.6rem !important;
+  border-top-left-radius: 4px;
+}
+
+.leaflet-control-attribution a {
+  color: #adabb5 !important;
+}
+
+/* Custom gorgeous Leaflet Gold Pulsing Marker pointer */
+.custom-gold-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-pin-outer {
+  width: 14px;
+  height: 14px;
+  background-color: rgba(212, 175, 55, 0.25);
+  border: 2px solid var(--gold-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Glowing wave animation */
+  animation: marker-glow 2s infinite ease-out;
+}
+
+.marker-pin-inner {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-primary);
+  border-radius: 50%;
+}
+
+@keyframes marker-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+/* ==========================================================================
+   Responsiveness (Widescreen layout adaptions)
+   ========================================================================== */
+@media (min-width: 480px) {
+  .bio-container {
+    padding: 3.5rem 1.5rem;
+  }
+  
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .firm-title {
+    font-size: 1.9rem;
+  }
+  
+  .firm-subtitle {
+    font-size: 0.875rem;
+  }
+}

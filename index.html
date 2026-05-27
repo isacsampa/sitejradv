@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escritório JR Advocacia | Soluções Jurídicas</title>
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- Typography Pairing: Playfair Display (Serif) & Inter (Sans-serif) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  
+  <!-- FontAwesome 6 for Legal & Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Leaflet.js Interactive Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Full Single-Page Container -->
+  <div class="bio-container" id="main-container">
+    
+    <!-- Header (Cabeçalho) -->
+    <header class="profile-header" id="profile-section">
+      <div class="avatar-container">
+        <!-- Circular Profile Image with fine golden circle -->
+        <img src="jr_logo.svg" alt="Logo Escritório JR Advocacia" class="profile-avatar" id="firm-logo" referrerPolicy="no-referrer" />
+      </div>
+      <h1 class="firm-title" id="firm-name">Escritório JR Advocacia</h1>
+      <p class="firm-subtitle" id="firm-tagline">Soluções Jurídicas com Inteligência Estratégica <span class="scale-emoji">⚖️</span></p>
+    </header>
+
+    <!-- Main Navigation / Action Links (Botões de Ação) -->
+    <main class="links-wrapper" id="links-section">
+      
+      <!-- Button 1: WhatsApp (Destaque Principal) -->
+      <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta%20jurídica." 
+         target="_blank" 
+         class="action-pill highlight-button" 
+         id="btn-whatsapp"
+         data-tracking-label="whatsapp-consultation">
+        <div class="icon-frame">
+          <i class="fa-brands fa-whatsapp action-icon"></i>
+        </div>
+        <div class="button-content">
+          <h2 class="button-title">Fale com um Advogado agora</h2>
+          <p class="button-subtitle">Atendimento direto pelo WhatsApp</p>
+        </div>
+        <div class="chevron-frame">
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+      </a>
+
+      <!-- Button 2: Areas of Practice -->
+      <a href="#areas-de-atuacao" 
+         class="action-pill secondary-button" 
+         id="btn-practice-areas"
+         data-tracking-label="practice-areas">
+        <div class="icon-frame">
+          <i class="fa-solid fa-scale-balanced action-icon"></i>
+        </div>
+        <div class="button-content">
+          <h2 class="button-title">Nossas Áreas de Atuação</h2>
+          <p class="button-subtitle">Criminal | Cível | Previdenciário</p>
+        </div>
+        <div class="chevron-frame">
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+      </a>
+
+      <!-- Button 3: Office Address -->
+      <a href="https://www.google.com/maps/search/?api=1&query=R.+Leonardo+das+Dores,+177+-+Centro" 
+         target="_blank" 
+         class="action-pill secondary-button" 
+         id="btn-location"
+         data-tracking-label="google-maps-route">
+        <div class="icon-frame">
+          <i class="fa-solid fa-location-dot action-icon"></i>
+        </div>
+        <div class="button-content">
+          <h2 class="button-title">Visite nosso Escritório</h2>
+          <p class="button-subtitle">R. Leonardo das Dores, 177 - Centro</p>
+        </div>
+        <div class="chevron-frame">
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+      </a>
+
+      <!-- Conteiner do Mapa Interativo integrado -->
+      <div class="map-card-wrapper" id="interactive-map-card">
+        <div id="map-container" class="leaflet-map-box"></div>
+        <div class="map-metadata-bar">
+          <div class="map-address-info">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>R. Leonardo das Dores, 177 - Esperantina, PI</span>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=R.+Leonardo+das+Dores,+177+-+Centro" target="_blank" class="map-direction-btn" id="btn-map-navigation">
+            <i class="fa-solid fa-diamond-turn-right animate-pulse-slight"></i> Rota
+          </a>
+        </div>
+      </div>
+
+      <!-- Real-Time Plantão 24h Action Chip -->
+      <div class="status-chip-container" id="status-container">
+        <div class="status-chip">
+          <span class="status-dot"></span>
+          <span class="status-text">PLANTÃO 24H</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer (Rodapé) -->
+    <footer class="social-footer" id="footer-section">
+      <div class="social-links-row">
+        <!-- Instagram -->
+        <a href="https://instagram.com/jradvocacia" target="_blank" class="social-icon-btn" aria-label="Instagram JR Advocacia" id="btn-social-instagram" data-tracking-label="social-instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/company/jradvocacia" target="_blank" class="social-icon-btn" aria-label="LinkedIn JR Advocacia" id="btn-social-linkedin" data-tracking-label="social-linkedin">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <!-- E-mail -->
+        <a href="mailto:contato@jradvocacia.com.br" target="_blank" class="social-icon-btn" aria-label="E-mail JR Advocacia" id="btn-social-email" data-tracking-label="social-email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+      <p class="copyright-notice">© 2026 Escritório JR Advocacia. Todos os direitos reservados.</p>
+    </footer>
+
+  </div>
+
+  <!-- Leaflet.js Interactive Map Engine -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Custom JavaScript File -->
+  <script src="script.js" type="module"></script>
+</body>
+</html>
